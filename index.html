@@ -143,6 +143,16 @@ body.shoot body.shoot .cc-wrap { padding-top: 24px; }
   /* 시트가 열려 있을 때 현재 모듈의 카드 강조 */
   body.panel-open .active-card { box-shadow: inset 0 0 0 2px #00cd60; }
 }
+
+/* ===== iOS 폰트: Mac과 같은 시스템 폰트(영문·숫자 SF, 한글 Apple SD Gothic Neo)로 표시 =====
+   위 ReportText 는 local("SF Pro Text") 같은 Mac 전용 이름이라 iOS에서는 해석되지 않아 내장 Pretendard로 대체되고,
+   굵은 글씨가 인위적으로 합성된다. iOS Safari 에서만 참인 조건으로 시스템 폰트를 앞에 둔다. Mac·Android·Windows 는 그대로. */
+@supports (-webkit-touch-callout: none) {
+  :root { font-family: -apple-system, "Apple SD Gothic Neo", Pretendard\:Regular, sans-serif; }
+  #root, #root *, .cc-panel, .cc-panel * { font-family: -apple-system, "Apple SD Gothic Neo", Pretendard\:Regular, sans-serif !important; }
+  /* 숫자 강조(+10% 등)는 기존처럼 Pretendard Medium 유지 → Mac과 동일 */
+  #root .selected-sales-percent { font-family: "Pretendard:Medium", Pretendard, sans-serif !important; }
+}
 </style>
 </head>
 <body>
